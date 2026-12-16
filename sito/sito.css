@@ -220,3 +220,14 @@ fieldset.invalid .seg3 span{border-color:#b3261e}
 .p-contatti .modulo-side h2,.p-contatti .modulo-side .lead{display:none}
 .p-contatti section#modulo{padding-top:56px}
 @media (max-width:600px){.p-contatti section#modulo{padding-top:32px}.p-contatti .modulo-side{order:2}.p-contatti .modulo-grid{gap:28px}}
+
+/* ===== Variante sobria per aziende (attiva con ?sobrio) ===== */
+.sobrio .grafica svg.i,.sobrio svg.i{animation:none!important;stroke-dasharray:none!important}
+.sobrio .icon:hover svg.i,.sobrio .pcard:hover svg.i,.sobrio .card:hover svg.i{animation:pulsa-i 1.2s ease-in-out 1!important}
+.sobrio .hero .nota{display:none}
+.sobrio .bill.bolla,.sobrio .bill.bolla:hover{transform:none!important}
+.sobrio .bill.bolla::after{display:none}
+.sobrio .bolla-nota{transform:none!important}
+.sobrio .prob-list .pcard .icon,.sobrio .prob-list .pcard:nth-child(even) .icon{transform:none}
+.sobrio .hero .ph,.sobrio .motivi-foto,.sobrio .about-foto,.sobrio .video{box-shadow:0 24px 48px -20px rgba(1,38,74,.35)!important;margin-left:0}
+.sobrio .alone{animation:none}
