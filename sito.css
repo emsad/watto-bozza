@@ -575,3 +575,12 @@ header.site .btn.sm{white-space:nowrap}
 @media (min-width:601px) and (max-width:1024px){.grid.g3 > :last-child:nth-child(odd){grid-column:1 / -1}}
 @media (min-width:900px) and (max-width:1024px){.hero2 .hfacts{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:900px){.dopo-v li{text-align:left}}
+/* v16: hero home mobile, icone disegnate una volta sola */
+@keyframes disegna-1{from{stroke-dashoffset:1.02}to{stroke-dashoffset:0}}
+@media (max-width:600px) and (prefers-reduced-motion:no-preference){
+  .grafica .hpunti svg.i,.grafica .hero2 .hfacts svg.i{animation:disegna-1 1.2s ease-out forwards!important;stroke-dashoffset:1.02;transform:none!important}
+  .grafica .hpunti li:nth-child(1) svg.i{animation-delay:.35s!important}
+  .grafica .hpunti li:nth-child(2) svg.i{animation-delay:.5s!important}
+  .grafica .hpunti li:nth-child(3) svg.i{animation-delay:.65s!important}
+  .grafica .hero2 .hfacts svg.i{animation-delay:.8s!important}
+}
