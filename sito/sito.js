@@ -1,9 +1,3 @@
-// Variante sobria: ?sobrio nell'indirizzo, mantenuta tra le pagine
-(function(){
-  if(!/[?&]sobrio/.test(location.search))return;
-  document.documentElement.classList.add('sobrio');
-  document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var h=a.getAttribute('href');var i=h.indexOf('#');a.setAttribute('href',(i<0?h:h.slice(0,i))+'?sobrio'+(i<0?'':h.slice(i)));});
-})();
 (function(){
   // Menu mobile
   var tg=document.querySelector('.navtoggle'),nav=document.querySelector('.mainnav');
