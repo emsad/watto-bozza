@@ -323,7 +323,7 @@ header.site .logo img{height:56px;width:auto}
 section[id]{scroll-margin-top:110px}
 
 /* Hero: stessa altezza e stessi spazi sopra e sotto */
-.hero2,section.phero{display:flex;flex-direction:column;justify-content:center;min-height:960px;padding:calc(var(--hh) + var(--hpad)) 0 var(--hpad)!important;overflow:visible}
+.hero2,section.phero{display:flex;flex-direction:column;justify-content:center;min-height:970px;padding:calc(var(--hh) + var(--hpad)) 0 var(--hpad)!important;overflow:visible}
 .hero2::before,section.phero::before{border-radius:0}
 @media (max-width:1024px){.hero2,section.phero{min-height:0}}
 
@@ -445,3 +445,8 @@ header.site .logo img{transform:translateY(-4px)}
 .storie .s-a .s-ico{font-size:0;padding:0;align-items:center}
 .storie .s-a{border:1px solid var(--linea)}
 .storie .s-b .s-ora{display:grid;width:max-content}
+/* v9: niente filetto bianco sopra la hero, header staccato dal bordo */
+body{display:flow-root}
+:root{--hgap:24px;--hh:calc(var(--hgap) + 76px)}
+header.site{top:var(--hgap);margin-top:var(--hgap)}
+@media (max-width:600px){:root{--hgap:14px;--hh:calc(var(--hgap) + 66px)}header.site{top:var(--hgap);margin-top:var(--hgap)}}
