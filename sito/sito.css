@@ -84,3 +84,139 @@ footer .wrap{gap:18px 32px}
 .footnav a{text-decoration:none;color:var(--testo)}
 .footnav a:hover{color:var(--notte-900);text-decoration:underline;text-underline-offset:4px}
 @media (max-width:820px){.footnav{justify-content:center}}
+
+/* ===== v2 ===== */
+.narrow{max-width:920px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Metodo: le cinque fasi */
+.fasi{list-style:none;margin:0;padding:0;display:grid;gap:0;position:relative}
+.fase{display:grid;grid-template-columns:72px 1fr;gap:28px;position:relative;padding-bottom:40px}
+.fase:not(:last-child)::before{content:"";position:absolute;left:35px;top:72px;bottom:0;width:2px;background:repeating-linear-gradient(180deg,var(--linea) 0 8px,transparent 8px 14px)}
+.fase-n span{width:72px;height:72px;border-radius:22px;background:var(--notte-900);color:var(--watt-400);font-family:var(--font-display);font-weight:800;font-size:2rem;display:flex;align-items:center;justify-content:center}
+.fase:last-child .fase-n span{background:var(--foglia-500);color:var(--bianco)}
+.fase-c{background:var(--bianco);border-radius:24px;padding:28px 32px;box-shadow:var(--ombra-foglio)}
+.fase-k{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--foglia-700);margin:0 0 8px}
+.fase-k .i{width:20px;height:20px}
+.fase-c h3{margin:0 0 .5em}
+.fase-c p{line-height:1.5;margin:0 0 .8em}
+.fase-c .ttag{margin-top:4px;background:var(--watt-100)}
+@media (max-width:600px){.fase{grid-template-columns:1fr;gap:0;padding-bottom:24px}.fase::before{display:none}.fase-n span{width:52px;height:52px;font-size:1.5rem;border-radius:16px;margin:0 0 -26px 20px;position:relative;z-index:1}.fase-c{padding:40px 20px 22px}}
+
+/* Fisso / variabile */
+.vs .card{border:0;box-shadow:var(--ombra-foglio);padding:32px}
+.vs .icon{border-radius:20px;background:var(--watt-100);color:var(--notte-900)}
+.vs .icon svg{opacity:1}
+.vs p{line-height:1.5}
+.vs-n{font-size:.95rem;color:var(--testo-tenue);border-top:1px solid var(--linea);padding-top:12px}
+
+/* Chi fa cosa */
+.duo{display:grid;grid-template-columns:5fr 7fr;gap:24px;max-width:980px;margin:0 auto}
+.duo-c{background:var(--bianco);border-radius:24px;padding:32px;box-shadow:var(--ombra-foglio)}
+.duo-c.io{background:var(--notte-900);color:#e3eaf2}
+.duo-c.io h3{color:var(--bianco)}
+.duo-c h3{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.duo-c h3 .i{width:28px;height:28px;color:var(--watt-400)}
+.ticks2{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ticks2 li{display:grid;grid-template-columns:24px 1fr;gap:12px;line-height:1.35}
+.ticks2 li::before{content:"✓";width:24px;height:24px;border-radius:8px;background:var(--watt-400);color:var(--notte-900);font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+@media (max-width:820px){.duo{grid-template-columns:1fr}}
+
+/* Chi sono */
+.valori .card{height:100%}
+.storie .storia{background:var(--bianco);border-radius:24px;padding:36px;box-shadow:var(--ombra-foglio);border-top:6px solid var(--watt-400)}
+.storie .storia:nth-child(2){border-top-color:var(--cielo-400)}
+.storia h3{margin:4px 0 14px}
+.storia p{line-height:1.5}
+.nonfaccio{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1000px}
+.nonfaccio li{display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start;background:var(--bianco);border-radius:20px;padding:26px;box-shadow:var(--ombra-foglio)}
+.nonfaccio .x{width:48px;height:48px;border-radius:14px;background:#fdecea;color:#b3261e;font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.nonfaccio h3{font-size:1.2rem;margin:0 0 .3em}
+.nonfaccio p{margin:0;line-height:1.45}
+@media (max-width:820px){.nonfaccio{grid-template-columns:1fr}}
+@media (max-width:600px){.storie .storia{padding:26px 20px}.nonfaccio li{grid-template-columns:40px 1fr;padding:20px}.nonfaccio .x{width:40px;height:40px}}
+
+/* Casi studio */
+.settori .card{border:0;box-shadow:var(--ombra-foglio)}
+.settori .icon{border-radius:18px;background:var(--watt-100);color:var(--notte-900)}
+.settori .icon svg{opacity:1}
+.settori h3{font-size:1.15rem}
+.settori p{line-height:1.45;font-size:1rem}
+.caso-meta{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.caso-meta li{background:var(--bruma);border-radius:999px;padding:5px 12px;font-size:.85rem;font-weight:600}
+.caso-q{margin:20px 0 0;padding:14px 18px;border-left:5px solid var(--foglia-500);background:var(--foglia-100);border-radius:0 12px 12px 0;font-style:italic}
+.casi .caso{background:var(--bianco)}
+
+/* Contatti: dopo l'invio */
+.dopo{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dopo li{background:var(--bianco);border-radius:22px;padding:28px 24px;box-shadow:var(--ombra-foglio)}
+.dn{width:44px;height:44px;border-radius:14px;background:var(--notte-900);color:var(--watt-400);font-family:var(--font-display);font-weight:800;font-size:1.3rem;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.dopo h3{font-size:1.2rem;margin:0 0 .4em}
+.dopo p{margin:0;line-height:1.45}
+@media (max-width:1024px){.dopo{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.dopo{grid-template-columns:1fr}}
+.p-contatti #contatti{padding-top:128px}
+@media (max-width:600px){.p-contatti #contatti{padding-top:72px}}
+
+/* ===== Modulo strutturato ===== */
+.lf{padding:40px}
+.lf-steps{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:s}
+.lf-steps li{display:flex;flex-direction:column;align-items:flex-start;gap:8px;font-size:.85rem;font-weight:600;color:var(--testo-tenue);padding-top:12px;border-top:4px solid var(--linea)}
+.lf-steps li span{display:none}
+.lf-steps li.done{border-top-color:var(--foglia-500);color:var(--foglia-700)}
+.lf-steps li.on{border-top-color:var(--watt-400);color:var(--notte-900);font-weight:700}
+.lf .formstep h3{font-size:1.5rem;margin:0 0 22px}
+.lf .field{margin-bottom:20px}
+.lf .field label,.lf legend{display:block;font-size:1rem;margin-bottom:8px}
+.req{color:#b3261e;font-style:normal;font-weight:700}
+.opz{font-weight:400;color:var(--testo-tenue);font-size:.92rem}
+.sel{position:relative}
+.sel::after{content:"";position:absolute;right:18px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--notte-900);border-bottom:2.5px solid var(--notte-900);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sel select,.lf .field input[type=text],.lf .field input[type=tel],.lf .field input[type=email]{width:100%;min-height:54px;padding:12px 16px;border:2px solid var(--bordo-campo);border-radius:12px;background:var(--bianco);font:inherit;font-size:1.05rem;color:var(--notte-900)}
+.sel select{appearance:none;-webkit-appearance:none;padding-right:48px;cursor:pointer}
+.sel select:invalid,.sel select option[value=""]{color:var(--testo-tenue)}
+.sel select option{color:var(--notte-900)}
+.sel select:focus{border-color:var(--notte-900);outline:3px solid var(--cielo-700);outline-offset:2px}
+.lf fieldset{margin:0 0 20px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seg3.seg2{grid-template-columns:1fr 1fr}
+.seg3 label{position:relative;display:block;padding:0;border:0;min-height:0;background:none}
+.seg3 input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg3 label span{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:10px 12px;border:2px solid var(--linea);border-radius:12px;font-weight:600;color:var(--notte-900);text-align:center;transition:border-color .15s,background .15s}
+.seg3 label:hover span{border-color:var(--bordo-campo)}
+.seg3 input:checked+span{border-color:var(--notte-900);background:var(--watt-100);box-shadow:inset 0 0 0 1px var(--notte-900)}
+.seg3 input:focus-visible+span{outline:3px solid var(--cielo-700);outline-offset:2px}
+.seg3.ico label span{flex-direction:column;min-height:84px;gap:6px}
+.seg3.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lf-intro{margin:-8px 0 18px}
+.lf-up{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;min-height:170px;padding:22px;border:2px dashed var(--bordo-campo);border-radius:16px;background:var(--bruma);cursor:pointer;color:var(--notte-900);transition:background .15s,border-color .15s}
+.drop:hover{background:var(--cielo-100);border-color:var(--notte-900)}
+.drop svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--cielo-700)}
+.drop-s{font-size:.92rem;color:var(--testo-tenue)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.drop:focus-within{outline:3px solid var(--cielo-700);outline-offset:2px}
+.drop-f{font-size:.88rem;font-weight:600;color:var(--foglia-700);word-break:break-all}
+.drop.ok{border-style:solid;border-color:var(--foglia-500);background:var(--foglia-100)}
+.drop.ok svg{color:var(--foglia-500)}
+.lf-consensi{background:var(--bruma);border-radius:14px;padding:18px 18px 6px;margin-top:6px}
+.lf-note{font-size:.85rem;color:var(--testo-tenue);margin:14px 0 0}
+.invalid input[type=text],.invalid input[type=tel],.invalid input[type=email],.invalid select{border-color:#b3261e!important;background:#fff7f6}
+fieldset.invalid .seg3 span{border-color:#b3261e}
+.drop.invalid{border-color:#b3261e;background:#fff7f6}
+.check.invalid{color:#b3261e}
+.lf .two{gap:0 16px}
+.lf .formnav{border-top:1px solid var(--linea);padding-top:22px;margin-top:10px}
+@media (max-width:600px){
+  .lf{padding:24px 18px}
+  .lf-steps{gap:5px;margin-bottom:22px}
+  .lf-steps li{font-size:.72rem}
+  .seg3{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .seg3 label span{font-size:.92rem;padding:8px 6px}
+  .lf-up{grid-template-columns:1fr}
+  .drop{min-height:130px}
+}
+/* Contatti: il titolo è già nell'intestazione, il modulo sale subito */
+.p-contatti .modulo-side h2,.p-contatti .modulo-side .lead{display:none}
+.p-contatti section#modulo{padding-top:56px}
+@media (max-width:600px){.p-contatti section#modulo{padding-top:32px}.p-contatti .modulo-side{order:2}.p-contatti .modulo-grid{gap:28px}}

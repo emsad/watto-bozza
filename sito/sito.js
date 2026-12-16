@@ -9,7 +9,7 @@
   var form=document.getElementById('leadform');
   if(!form)return;
   var steps=form.querySelectorAll('.formstep');
-  var bars=form.querySelectorAll('.progress span');
+  var dots=form.querySelectorAll('.lf-steps li');
   var prev=document.getElementById('prev'),next=document.getElementById('next');
   var count=document.getElementById('stepcount');
   var cur=1;
@@ -19,43 +19,60 @@
     document.getElementById('up-luce').hidden=(v==='gas');
     document.getElementById('up-gas').hidden=(v==='luce');
   }
+  function bad(el,isBad){
+    var box=el.closest('.field,fieldset,.drop,.check')||el;
+    box.classList.toggle('invalid',isBad);
+    if(el.setAttribute)el.setAttribute('aria-invalid',isBad?'true':'false');
+    return !isBad;
+  }
   form.addEventListener('change',function(e){
     if(e.target.name==='cosa'){syncCosa();}
-    var err=steps[cur-1].querySelector('.err');if(err)err.classList.remove('show');
+    if(e.target.type==='file'){
+      var f=e.target.files,out=e.target.parentNode.querySelector('.drop-f'),n=[];
+      for(var i=0;i<f.length;i++)n.push(f[i].name);
+      out.textContent=n.length?n.join(', '):'';
+      e.target.closest('.drop').classList.toggle('ok',n.length>0);
+    }
+    var bx=e.target.closest('.invalid');if(bx)bx.classList.remove('invalid');
   });
+  form.addEventListener('input',function(e){var bx=e.target.closest('.invalid');if(bx)bx.classList.remove('invalid');});
   function show(n){
     cur=n;
     steps.forEach(function(s){s.classList.toggle('active',+s.dataset.step===n);});
-    bars.forEach(function(b,i){b.classList.toggle('on',i<n);});
+    dots.forEach(function(d,i){d.classList.toggle('on',i===n-1);d.classList.toggle('done',i<n-1);});
     count.textContent='Passo '+n+' di 4';
     prev.hidden=(n===1);
-    next.textContent=(n===4)?'Invia la bolletta':'Avanti';
+    next.textContent=(n===4)?'Invia la richiesta':'Avanti';
   }
+  function radio(name){var r=form.querySelector('input[name='+name+']');return bad(r,!form.querySelector('input[name='+name+']:checked'));}
+  function filled(id){var el=document.getElementById(id);return bad(el,el.value.trim()==='');}
   function valid(n){
-    if(n===1){return !!form.querySelector('input[name=tipo]:checked') && !!form.querySelector('input[name=sedi]:checked') && !!form.querySelector('input[name=cosa]:checked');}
-    if(n===2){return form.fornitore.value.trim()!=='' && !!form.querySelector('input[name=spesa]:checked');}
+    var ok=true;
+    if(n===1){ok=filled('tipo')&ok;ok=radio('sedi')&ok;ok=radio('cosa')&ok;}
+    if(n===2){ok=filled('fornitore')&ok;ok=filled('spesa')&ok;}
     if(n===3){
-      var ok=true,big=false;
+      var big=false;
       ['luce','gas'].forEach(function(k){
         var box=document.getElementById('up-'+k);
         if(box.hidden)return;
-        var f=document.getElementById('file-'+k).files;
-        if(!f.length)ok=false;
-        for(var i=0;i<f.length;i++){if(f[i].size>10*1024*1024)big=true;}
+        var inp=document.getElementById('file-'+k),f=inp.files,b=false;
+        for(var i=0;i<f.length;i++){if(f[i].size>10*1024*1024){b=true;big=true;}}
+        ok=bad(inp,!f.length||b)&ok;
       });
-      var e=document.getElementById('err-file');
-      e.textContent=big?'Il file è troppo grande (massimo 10 MB) o non è un PDF o un\'immagine.':'Mi serve la bolletta per poterla analizzare: caricala qui.';
-      return ok && !big;
+      document.getElementById('err-file').textContent=big?'Un file è troppo grande: massimo 10 MB.':'Mi serve la bolletta per poterla analizzare: caricala qui.';
     }
     if(n===4){
-      var tel=form.tel.value.replace(/\D/g,'');
-      var mail=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.value.trim());
-      return form.nome.value.trim()!=='' && form.azienda.value.trim()!=='' && tel.length>=9 && mail && form.comune.value.trim()!=='' && document.getElementById('privacy').checked;
+      ['azienda','comune','nome'].forEach(function(id){ok=filled(id)&ok;});
+      var tel=form.tel.value.replace(/\D/g,'');ok=bad(form.tel,tel.length<9)&ok;
+      ok=bad(form.email,!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.value.trim()))&ok;
+      var pr=document.getElementById('privacy');ok=bad(pr,!pr.checked)&ok;
     }
-    return true;
+    return !!ok;
   }
   next.addEventListener('click',function(){
-    if(!valid(cur)){steps[cur-1].querySelector('.err').classList.add('show');return;}
+    var err=steps[cur-1].querySelector('.err');
+    if(!valid(cur)){err.classList.add('show');var f=steps[cur-1].querySelector('.invalid input,.invalid select');if(f)f.focus();return;}
+    err.classList.remove('show');
     if(cur<4){show(cur+1);form.scrollIntoView({behavior:'smooth',block:'start'});return;}
     var nome=form.nome.value.trim().split(' ')[0];
     document.getElementById('thanks-title').textContent='Grazie '+nome+', la tua bolletta è arrivata.';
@@ -81,7 +98,7 @@ document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener
   // Logo
   document.querySelectorAll('.logo').forEach(function(l){l.innerHTML='<img src="img/watto-logo.webp" width="640" height="282" alt="Watto, consulenza energetica">';l.setAttribute('aria-label','Watto, torna all\'inizio');});
   // Icone WhatsApp
-  document.querySelectorAll('.wa-icon,.wa-float').forEach(function(a){a.innerHTML='<img src="img/whatsapp.png" width="80" height="80" alt="">';});
+  
   // Icone animate: ritardo casuale e movimento dedicato
   document.querySelectorAll('svg.i').forEach(function(sv){var u=sv.querySelector('use');if(!u)return;var n=(u.getAttribute('href')||'').replace('#i-','');sv.setAttribute('data-ico',n);var d='-'+(Math.random()*6).toFixed(2)+'s';sv.style.setProperty('--d',d);var c=sv.closest('.icon,.seg-ico');if(c)c.style.setProperty('--d',d);});
   // Nota di Enrico sulla foto dell'hero
