@@ -214,3 +214,6 @@ document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener
 })();
 (function(){var tg=document.querySelector('.navtoggle'),nav=document.querySelector('.mainnav');if(!tg||!nav)return;
 document.addEventListener('click',function(e){if(document.body.classList.contains('nav-open')&&!nav.contains(e.target)&&!tg.contains(e.target)){document.body.classList.remove('nav-open');tg.setAttribute('aria-expanded','false');}});})();
+(function(){var h=document.querySelector('.hero2');if(!h)return;var lis=h.querySelectorAll('.hfacts li');if(!lis.length)return;var R=document.documentElement;
+function fit(){lis.forEach(function(l){l.style.height='auto'});var m=0;lis.forEach(function(l){m=Math.max(m,Math.ceil(l.getBoundingClientRect().height))});lis.forEach(function(l){l.style.height=''});R.style.setProperty('--fh',m+'px');}
+fit();window.addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
