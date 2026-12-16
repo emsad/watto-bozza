@@ -96,7 +96,7 @@ document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener
   };
   function ic(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+I[n]+'</svg>';}
   // Logo
-  document.querySelectorAll('.logo').forEach(function(l){l.innerHTML='<img src="img/watto-logo.webp" width="640" height="282" alt="Watto, consulenza energetica">';l.setAttribute('aria-label','Watto, torna all\'inizio');});
+  document.querySelectorAll('.logo').forEach(function(l){l.innerHTML='<img src="img/watto-logo-'+(l.closest('footer')?'w':'t')+'.webp" width="640" height="282" alt="Watto, consulenza energetica">';l.setAttribute('aria-label','Watto, torna all\'inizio');});
   // Icone WhatsApp
   
   // Icone animate: ritardo casuale e movimento dedicato
