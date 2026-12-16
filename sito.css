@@ -450,3 +450,68 @@ body{display:flow-root}
 :root{--hgap:24px;--hh:calc(var(--hgap) + 76px)}
 header.site{top:var(--hgap);margin-top:var(--hgap)}
 @media (max-width:600px){:root{--hgap:14px;--hh:calc(var(--hgap) + 66px)}header.site{top:var(--hgap);margin-top:var(--hgap)}}
+/* v10: menu desktop, numeri nascosti */
+.mainnav .nn,.nav-extra{display:none}
+/* v10: menu mobile a pannello */
+@media (max-width:1024px){
+  .mainnav{display:flex!important;position:fixed;top:calc(var(--hh) + 10px);left:max(14px,calc((100vw - var(--max)) / 2));right:max(14px,calc((100vw - var(--max)) / 2));max-height:calc(100dvh - var(--hh) - 24px);overflow:auto;flex-direction:column;gap:0;padding:10px 22px 22px;border:0;border-radius:24px;background:radial-gradient(500px 260px at 100% 0%,rgba(0,168,234,.25),transparent 60%),var(--notte-900);box-shadow:0 30px 60px -20px rgba(1,20,40,.6);opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:top center;transition:opacity .22s,transform .22s,visibility 0s .22s}
+  .nav-open .mainnav{opacity:1;visibility:visible;transform:none;transition:opacity .22s,transform .22s}
+  .mainnav > a{display:flex;align-items:baseline;gap:14px;padding:16px 2px;font:700 1.55rem/1.1 var(--font-display);color:#fff;border-bottom:1px solid rgba(255,255,255,.1);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+  .nav-open .mainnav > a{opacity:1;transform:none}
+  .nav-open .mainnav > a:nth-child(2){transition-delay:.04s}.nav-open .mainnav > a:nth-child(3){transition-delay:.08s}.nav-open .mainnav > a:nth-child(4){transition-delay:.12s}
+  .mainnav > a::before{content:"→";order:3;margin-left:auto;font-size:1.1rem;color:rgba(255,255,255,.35)}
+  .mainnav > a:hover,.mainnav > a:focus-visible{color:var(--watt-400)}
+  .mainnav .nn{display:inline;font:700 .8rem var(--font-body);letter-spacing:.1em;color:var(--notte-300)}
+  .mainnav a[aria-current="page"]{color:var(--watt-400)}
+  .mainnav a[aria-current="page"] .nn{color:var(--watt-400)}
+  .mainnav a[aria-current="page"]::after{display:none}
+  .mainnav a[aria-current="page"]::before{color:var(--watt-400)}
+  .nav-extra{display:block;padding-top:22px}
+  .nav-extra .btn{width:100%}
+  .nav-tel{margin:16px 0 0;text-align:center;color:var(--notte-300);font-size:.92rem}
+  .nav-tel a{display:block;color:#fff;font:700 1.25rem var(--font-display);text-decoration:none;margin-bottom:2px}
+  .nav-open{overflow:hidden}
+  .nav-open .navtoggle{background:var(--notte-900)}
+  .nav-open .navtoggle span{background:#fff}
+}
+@media (max-width:600px){.mainnav{left:10px;right:10px}}
+@media (prefers-reduced-motion:reduce){.mainnav,.mainnav > a{transition:none!important}}
+/* v10: mobile, tutto centrato come in home */
+@media (max-width:1024px){
+  .phero-txt{text-align:center}
+  .phero-txt h1,.phero-txt .lead{margin-left:auto;margin-right:auto}
+  .phero-txt .btns{justify-content:center}
+  .phero .htrust{align-items:center;justify-content:center}
+  .phero .hfacts{justify-content:center}
+  .phero-aside{margin:0 auto}
+  .ctaband{text-align:center}
+  .ctaband-btns{align-items:center}
+}
+@media (max-width:600px){
+  .phero .htrust{flex-direction:column;align-items:center}
+  .dopo-v li{text-align:left}
+  .hvideo{padding-bottom:96px}
+}
+/* v10: footer mobile, Il sito e Contatti affiancati */
+@media (max-width:600px){
+  footer.foot{text-align:center}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:40px 16px}
+  .foot-brand,.foot-cta{grid-column:1 / -1}
+  .foot-brand p:last-child{margin-left:auto;margin-right:auto}
+  .foot-grid > div:nth-child(2),.foot-grid > div:nth-child(3){text-align:left}
+  .foot-list{font-size:.9rem}
+  .foot-list a{overflow-wrap:anywhere}
+  .foot-cta .btn{width:100%}
+}
+@media (max-width:1024px){
+  body::after{content:"";position:fixed;inset:0;z-index:55;background:rgba(1,20,40,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .22s}
+  body.nav-open::after{opacity:1;visibility:visible;transition:opacity .22s}
+  .nav-extra a,.nav-extra .btn{border-bottom:0}
+  .nav-tel a{padding:0}
+  .phero .hfacts li{align-items:center;text-align:center}
+}
+@media (max-width:600px){
+  .foot-grid{grid-template-columns:.8fr 1.2fr;gap:40px 12px}
+  .foot-list{font-size:.88rem}
+  .foot-list a{overflow-wrap:normal}
+}

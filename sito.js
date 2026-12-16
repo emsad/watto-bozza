@@ -212,3 +212,5 @@ document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener
   var ci=['tel','mail','pin','ora'];
   document.querySelectorAll('#contatti .clist .ic').forEach(function(s,i){if(ci[i])s.innerHTML=ic(ci[i]);});
 })();
+(function(){var tg=document.querySelector('.navtoggle'),nav=document.querySelector('.mainnav');if(!tg||!nav)return;
+document.addEventListener('click',function(e){if(document.body.classList.contains('nav-open')&&!nav.contains(e.target)&&!tg.contains(e.target)){document.body.classList.remove('nav-open');tg.setAttribute('aria-expanded','false');}});})();
