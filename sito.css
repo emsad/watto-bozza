@@ -515,3 +515,14 @@ header.site{top:var(--hgap);margin-top:var(--hgap)}
   .foot-list{font-size:.88rem}
   .foot-list a{overflow-wrap:normal}
 }
+/* v11: respiro costante tra icona e titolo nelle card */
+.card > .icon,.vs .icon,.settori .icon,.valori .icon{margin-bottom:20px!important}
+@media (max-width:600px){
+  .center-col .icon,.benefici .b-big .icon{margin-bottom:10px!important}
+  .tstep .tnum{margin-bottom:14px!important}
+}
+@media (max-width:600px){
+  .chips .icon{margin-bottom:12px!important}
+  .hfacts .hf-i{margin-bottom:4px}
+  .prob-list .pcard .icon{margin-bottom:8px!important}
+}
